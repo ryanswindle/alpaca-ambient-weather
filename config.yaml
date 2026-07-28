@@ -1,0 +1,15 @@
+entity: ambient-weather
+server:
+  host: 0.0.0.0
+  port: 5100
+log_level: INFO
+devices:
+  - entity: WS2000_1
+    device_number: 0
+    # Match a specific station by its Ecowitt PASSKEY (shown in the WS View
+    # app). Leave empty to accept any station — fine for a single console.
+    passkey: ""
+    average_period: 10 # Rolling average window in seconds
+    # Seconds connect() waits for the first push. Set this >= the station's
+    # Customized upload interval, otherwise the first connect will time out.
+    timeout: 60
